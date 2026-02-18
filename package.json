@@ -6,9 +6,12 @@
   "scripts": {
     "start": "node src/index.js",
     "test": "NODE_ENV=test nyc mocha --recursive test/**/*.test.js --exit",
-    "lint": "eslint src/ test/"
+    "lint": "eslint src/ test/",
+    "preinstall": "node scripts/check-node-version.js"
   },
-  "engines": { "node": ">=22.0.0" },
+  "engines": {
+    "node": ">=20.0.0 <23.0.0"
+  },
   "dependencies": {
     "@example-ecom/common": "file:../example-ecom-common-node",
     "@example-ecom/rest-client": "file:../example-ecom-rest-client-node",

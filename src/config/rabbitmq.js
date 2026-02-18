@@ -1,6 +1,7 @@
 'use strict';
 
 var amqp = require('amqplib/callback_api');
+var cryptoUtils = require('@example-ecom/common').cryptoUtils;
 var logger = require('./logger');
 
 var EXCHANGE_NAME = 'order-exchange';
@@ -29,8 +30,9 @@ function publish(event) {
     logger.warn('RabbitMQ channel not initialized, skipping publish');
     return;
   }
-  channel.publish(EXCHANGE_NAME, ROUTING_KEY, Buffer.from(JSON.stringify(event)));
-  logger.info('Published OrderCreatedEvent for order: ' + event.orderId);
+  event.hash = cryptoUtils.hashData(JSON.stringify(event));
+  channel.publish(EXCHANGE_NAME, ROUTING_KEY, new Buffer(JSON.stringify(event)));
+  logger.info('Published signed OrderCreatedEvent for order: ' + event.orderId);
 }
 
 module.exports = {
