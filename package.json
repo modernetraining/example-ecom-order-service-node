@@ -1,0 +1,39 @@
+{
+  "name": "example-ecom-order-service",
+  "version": "0.1.0",
+  "description": "Order orchestration service with fraud check and RabbitMQ event publishing",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "NODE_ENV=test nyc mocha --recursive test/**/*.test.js --exit",
+    "lint": "eslint src/ test/"
+  },
+  "engines": { "node": ">=22.0.0" },
+  "dependencies": {
+    "@example-ecom/common": "file:../example-ecom-common-node",
+    "@example-ecom/rest-client": "file:../example-ecom-rest-client-node",
+    "express": "4.17.3",
+    "sequelize": "5.22.5",
+    "sqlite3": "5.1.6",
+    "amqplib": "0.5.6",
+    "body-parser": "1.20.2",
+    "helmet": "4.6.0",
+    "cors": "2.8.5",
+    "morgan": "1.10.0",
+    "winston": "2.4.7",
+    "moment": "2.29.4",
+    "node-uuid": "1.4.8",
+    "request": "2.88.2",
+    "request-promise": "4.2.6",
+    "dotenv": "16.3.1"
+  },
+  "devDependencies": {
+    "mocha": "9.2.2",
+    "chai": "4.3.7",
+    "chai-http": "4.3.0",
+    "sinon": "14.0.2",
+    "nock": "13.3.3",
+    "eslint": "7.32.0",
+    "nyc": "15.1.0"
+  }
+}
